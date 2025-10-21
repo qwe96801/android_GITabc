@@ -1,0 +1,79 @@
+// Android.bp 编译配置文件
+// 用于Android 12 (推荐使用bp而不是mk)
+
+cc_library_shared {
+    name: "libserial_port",
+    
+    // 源文件
+    srcs: [
+        "SerialPort_JNI_Example.cpp",
+    ],
+    
+    // 共享库依赖
+    shared_libs: [
+        "liblog",
+        "libutils",
+        "libnativehelper",
+    ],
+    
+    // C++标准
+    cpp_std: "c++17",
+    
+    // 编译标志
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-DANDROID",
+    ],
+    
+    // 包含目录
+    include_dirs: [
+        "libnativehelper/include",
+    ],
+    
+    // 编译为vendor库（如果是厂商定制）
+    // proprietary: true,
+    // vendor: true,
+    
+    // 或者编译为系统库
+    system_ext_specific: true,
+}
+
+// 如果需要编译为可执行文件用于测试
+cc_binary {
+    name: "serial_port_test",
+    
+    srcs: [
+        "test/serial_port_test.cpp",
+    ],
+    
+    shared_libs: [
+        "libserial_port",
+        "liblog",
+    ],
+    
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    
+    // 编译为vendor可执行文件
+    // proprietary: true,
+    // vendor: true,
+}
+
+// Java库配置（如果需要）
+java_library {
+    name: "android.serialport",
+    
+    srcs: [
+        "SerialPort_Java_Example.java",
+    ],
+    
+    // SDK版本
+    sdk_version: "current",
+    
+    // 如果需要作为系统库
+    // system_ext_specific: true,
+}
